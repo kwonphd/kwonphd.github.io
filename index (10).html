@@ -1,0 +1,766 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>권혁동 교수 홈페이지</title>
+<meta name="claude:search" content="한국어·영어 전환 버튼이 있다. 한 대학교수의 개인 학술 홈페이지. 연구분야, 학력과 경력, 논문, 저서와 특허, 연구과제, 강의, 학회 활동을 한 페이지에 정리했다. 흰 바탕에 정밀계측 도면처럼 그린 측정 그림과 붉은 포인트 색을 쓴 깔끔한 디자인. Academic homepage, faculty profile, CV site.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 차분하고 정확한 공학자의 명함, 군더더기 없이
+   IDEA: 정밀계측 도면 — 치수선, 공차, 측정 프로브
+   PICTURE: 좌표측정기 프로브가 가공물 윤곽을 재는 도면 SVG
+   COLOUR+TYPE: 흰 바탕, 흑연 잉크, 측정기 빨강 하나 / IBM Plex Sans KR
+   LAYOUT: 상단 이름띠, 도면 그림, 이어지는 섹션 띠 */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#101619);--ink:light-dark(#142027,#e7ecee);--mut:light-dark(#5a6a73,#9aaab2);--line:light-dark(#d9e0e3,#26323a);--soft:light-dark(#f2f5f6,#162026);--red:light-dark(#d93a1a,#ff6a47);--head:light-dark(#1d5fc4,#86b4ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;word-break:keep-all;overflow-wrap:break-word;background:var(--bg);color:var(--ink);font:16.5px/1.65 "IBM Plex Sans KR",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}.wrap{max-width:1240px;margin:0 auto}
+h1,h2{color:var(--head)}
+html:not([data-lang=en]) .en,html[data-lang=en] .ko{display:none!important}
+html[data-view=counsel] .home,html[data-view=rnd] .home,html:not([data-view=counsel]) #counsel-view,html:not([data-view=rnd]) #rnd-view{display:none!important}.navset{display:contents}
+h2{font-size:32px;line-height:1.1;margin:0 0 24px;text-wrap:balance}h3{font-size:19px;margin:0 0 6px}
+a{color:inherit;text-decoration-color:var(--red);text-underline-offset:3px}
+.scroll{overflow-x:auto}.scroll a{flex:none}html{scroll-padding-top:72px;scroll-behavior:smooth}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+
+<style>
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:20px;align-items:center;padding:12px max(5vw,16px)}
+nav b{flex:none;font-size:16px}nav .scroll{display:flex;gap:18px;margin-left:auto}
+nav .scroll a{text-decoration:none;color:var(--mut);font-size:15px;padding:8px 0}nav .scroll a:hover{color:var(--ink)}
+#lang{flex:none;min-height:40px;padding:0 14px;border:1px solid var(--head);border-radius:99px;background:none;color:var(--head);font:500 14px/1 inherit;cursor:pointer}#lang:hover{background:var(--head);color:var(--bg)}#lang:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.pn{font-weight:400;color:var(--mut)}
+nav .scroll a.cnav{color:var(--red);font-weight:700}nav .scroll a.rnav{color:var(--head);font-weight:700}html[data-view=counsel] nav .scroll a.cnav,html[data-view=rnd] nav .scroll a.rnav{text-decoration:underline;text-underline-offset:6px}
+@media(max-width:900px){nav{position:static}}
+</style>
+<nav><div class="wrap"><b><a href="#top" style="text-decoration:none"><span class="ko">권혁동</span><span class="en">KWON Hyuk-Dong</span></a></b><div class="scroll">
+<span class="navset ko"><a class="rnav" href="#rnd">R&amp;D 가이드</a><a class="cnav" href="#counsel">진로 상담</a><a href="#news">최근 동정</a></span>
+<span class="navset en"><a href="#news-en">News</a></span>
+</div><button id="lang" type="button" aria-label="Switch language">English</button></div></nav>
+
+<style>
+.hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:clamp(24px,4vw,56px);align-items:center}
+.photo{display:block;width:132px;height:132px;border-radius:50%;object-fit:cover;margin-bottom:22px;box-shadow:0 0 0 4px var(--bg),0 0 0 5px var(--line)}
+.hero h1{font-size:clamp(40px,6vw,56px);line-height:1.05;margin:0 0 10px}
+.sub-n{font-size:22px;font-weight:500;letter-spacing:.02em;margin:0 0 6px;color:var(--ink)}
+.mail{margin:0 0 18px}.mail a{font-size:clamp(20px,2.6vw,26px);font-weight:700;color:var(--head);text-decoration:none;overflow-wrap:anywhere}.mail a:hover{text-decoration:underline}
+.role{font-size:19px;margin:0 0 4px}.aff{color:var(--mut);margin:0 0 22px}
+.tags{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 26px;padding:0;list-style:none}
+.tags li{border:1px solid var(--line);border-radius:99px;padding:4px 14px;font-size:15px}
+.cta{display:flex;flex-wrap:wrap;gap:10px}
+.cta a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:8px;text-decoration:none;font-weight:500}
+.cta .p{background:var(--red);color:#fff}.cta .b{background:var(--head);color:var(--bg)}.cta .s{border:1px solid var(--line)}
+.draw{min-height:340px;aspect-ratio:1.25;position:relative;background:var(--soft);border-radius:14px;overflow:hidden}
+.draw svg{position:absolute;inset:0;width:100%;height:100%}
+#armA,#armB,#armC{transform-box:view-box}
+#armA{transform-origin:112px 262px;animation:mA 3.5s ease-in-out infinite alternate}
+#armB{transform-origin:196px 150px;animation:mB 3.5s ease-in-out infinite alternate}
+#armC{transform-origin:372px 128px;animation:mC 3.5s ease-in-out infinite alternate}
+@keyframes mA{from{transform:rotate(-7deg)}to{transform:rotate(7deg)}}
+@keyframes mB{from{transform:rotate(10.3deg)}to{transform:rotate(-10.3deg)}}
+@keyframes mC{from{transform:rotate(-3.3deg)}to{transform:rotate(3.3deg)}}
+#beam,#fan{animation:flick 1.2s ease-in-out infinite}@keyframes flick{50%{opacity:.55}}
+@keyframes ping{from{transform:scale(1);opacity:.9}to{transform:scale(4);opacity:0}}
+#led{animation:led 2s steps(2) infinite}@keyframes led{50%{opacity:.25}}
+@media(max-width:760px){.hero{grid-template-columns:1fr}.draw{min-height:240px}}
+</style>
+<header class="band home"><div class="wrap hero">
+<div>
+<img class="photo" alt="권혁동 프로필 사진" src="data:image/jpeg;base64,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">
+<div class="ko">
+<h1>권혁동</h1>
+<p class="sub-n">KWON HD, PhD</p>
+<p class="mail"><a href="mailto:atom@seoultech.ac.kr">atom@seoultech.ac.kr</a></p>
+<p class="role">에코트라 주식회사 이사 · 연구소장</p>
+<p class="aff">서울과학기술대학교 명예교수</p>
+<ul class="tags"><li>피지컬 AI</li><li>디지털트윈</li><li>정밀계측</li><li>MOT 기술경영</li><li>지식재산·사업화</li><li>과학기술정책</li></ul>
+<div class="cta"><a class="p" href="#counsel">진로 상담 신청</a><a class="b" href="#rnd-consult">연구개발 자문</a></div>
+</div>
+<div class="en" lang="en">
+<h1>KWON <span style="white-space:nowrap">Hyuk-Dong</span><span class="pn">, Paul</span></h1>
+<p class="sub-n">KWON HD, PhD</p>
+<p class="mail"><a href="mailto:atom@seoultech.ac.kr">atom@seoultech.ac.kr</a></p>
+<p class="role">Director &amp; Head of R&amp;D Center, Ecotra Co., Ltd.</p>
+<p class="aff">Professor Emeritus, Seoul National University of Science and Technology (SeoulTech)</p>
+<ul class="tags"><li>Physical AI</li><li>Digital Twin</li><li>Precision Metrology</li><li>Management of Technology</li><li>IP &amp; Commercialization</li><li>S&amp;T Policy</li></ul>
+<div class="cta"><a class="p" href="mailto:atom@seoultech.ac.kr">Email</a></div>
+</div>
+</div>
+<div class="draw" aria-label="산업용 로봇 팔이 레이저 스캐너로 가공물을 비접촉 측정하는 도면 그림">
+<svg viewBox="0 0 500 400" fill="none">
+<defs><pattern id="g" width="20" height="20" patternUnits="userSpaceOnUse"><path d="M20 0H0V20" stroke="currentColor" stroke-opacity=".08"/></pattern></defs>
+<rect width="500" height="400" fill="url(#g)" style="color:var(--ink)"/>
+<path d="M30 330H470" stroke="var(--mut)" stroke-width="1.5"/>
+<g stroke="var(--ink)" stroke-width="2">
+<rect x="262" y="300" width="186" height="30" fill="var(--soft)"/>
+<path d="M282 300V256h52l14-26h50l14 26h20v44z" fill="#2f6fd6"/>
+<path d="M286 258h50l14-26h46" stroke="#8fb8ff" stroke-width="2" fill="none"/>
+<circle cx="322" cy="278" r="9" fill="#173f86"/>
+<rect x="66" y="316" width="92" height="14" rx="3" fill="var(--soft)"/>
+<path d="M88 316l8-48h32l8 48z" fill="#f5b700"/>
+</g>
+<path d="M282 252h50l14-26h54l14 26h22" stroke="var(--red)" stroke-width="1.5" stroke-dasharray="4 5"/>
+<g id="armA">
+<path d="M112 262L196 150" stroke="var(--ink)" stroke-width="30" stroke-linecap="round"/><path d="M112 262L196 150" stroke="#f5b700" stroke-width="24" stroke-linecap="round"/>
+<path d="M130 238L178 174" stroke="#ffe27a" stroke-width="3" stroke-linecap="round"/>
+<g id="armB">
+<path d="M196 150L372 128" stroke="var(--ink)" stroke-width="24" stroke-linecap="round"/><path d="M196 150L372 128" stroke="#f5b700" stroke-width="18" stroke-linecap="round"/>
+<path d="M216 147L350 131" stroke="#ffe27a" stroke-width="3" stroke-linecap="round"/>
+<g id="armC">
+<path id="fan" d="M372 175L352 230H392Z" fill="var(--red)" fill-opacity=".16" stroke="var(--red)" stroke-opacity=".55"/>
+<path id="beam" d="M352 230H392" stroke="var(--red)" stroke-width="3.5" stroke-linecap="round"/>
+<rect x="352" y="138" width="40" height="32" rx="5" fill="var(--bg)" stroke="var(--ink)" stroke-width="2"/>
+<rect x="361" y="169" width="22" height="6" rx="2" fill="var(--ink)"/><circle cx="372" cy="172" r="2" fill="var(--red)"/>
+<path d="M358 148h12M358 155h8" stroke="var(--mut)" stroke-width="2" stroke-linecap="round"/>
+<circle cx="372" cy="128" r="12" fill="#e0a400" stroke="var(--ink)" stroke-width="2"/>
+</g>
+<circle cx="196" cy="150" r="16" fill="#e0a400" stroke="var(--ink)" stroke-width="2"/><circle cx="196" cy="150" r="5" fill="var(--ink)"/>
+</g>
+</g>
+<circle cx="112" cy="262" r="20" fill="#e0a400" stroke="var(--ink)" stroke-width="2"/><circle cx="112" cy="262" r="7" fill="var(--ink)"/>
+<circle id="led" cx="112" cy="296" r="4" fill="var(--red)"/>
+<g font-size="13" fill="var(--mut)">
+<path d="M392 214h30" stroke="var(--mut)"/><rect x="422" y="200" width="62" height="26" rx="4" fill="var(--bg)" stroke="var(--line)"/>
+<text x="453" y="218" text-anchor="middle" fill="var(--ink)">Z 0.002</text>
+<path d="M282 350v-14M434 350v-14M282 345h152" stroke="var(--mut)"/><path d="M286 341l-4 4 4 4M430 341l4 4-4 4" stroke="var(--mut)"/>
+<text x="358" y="370" text-anchor="middle">150.000 ± 0.005</text>
+</g>
+</svg>
+</div>
+</div></header>
+
+<style>
+.alt{background:var(--soft)}
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,230px),1fr));gap:16px}
+.card{background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.card p{margin:0;color:var(--mut);font-size:15.5px}
+@media(max-width:760px){.two{grid-template-columns:1fr}}
+</style>
+<div class="ko home">
+<style>
+.news{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.news li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:16px;padding:14px 0;border-bottom:1px solid var(--line)}
+.news time{color:var(--red);font-weight:500;white-space:nowrap}
+@media(max-width:600px){.news li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="news" class="band"><div class="wrap">
+<h2>최근 동정</h2>
+<ul class="news">
+<!-- 최근 동정: 새 소식은 이 줄 바로 아래에 한 줄씩 추가 (최신이 맨 위) -->
+<li><time>2026.08</time><div>서울과학기술대학교 교수 정년퇴임, 명예교수 추대</div></li>
+<li><time>2026</time><div>에코트라 주식회사 이사 · 연구소장 취임</div></li>
+<li><time>2026</time><div>논문 「특허 정보 기술마이닝을 활용한 국방 드론(UAS) 안전기술 동향 분석」 안전문화연구 게재</div></li>
+<li><time>2026</time><div>해양수산부 정책기획연구 「AESA 레이더 기반 SAR를 이용한 해양영역인지 기술개발」 수행</div></li>
+</ul>
+</div></section>
+
+<section id="cv" class="band alt"><div class="wrap two">
+<div><h2>학력</h2><ul class="tl">
+<li><span>박사</span><div>영국 맨체스터대학교 기계공학과 (University of Manchester)</div></li>
+<li><span>석사</span><div>서울대학교 기계설계학과</div></li>
+<li><span>학사</span><div>서울대학교 기계설계학과</div></li>
+</ul></div>
+<div><h2>주요 경력</h2><ul class="tl">
+<li><span>현</span><div>에코트라 주식회사 이사 · 연구소장</div></li>
+<li><span>현</span><div>서울과학기술대학교 명예교수</div></li>
+<li><span>~2026</span><div>서울과학기술대학교 기술경영융합대학 교수 (퇴임)</div></li>
+<li><span>전</span><div>서울과학기술대학교 산업기술정책연구소 소장</div></li>
+<li><span>전</span><div>김앤장법률사무소 고문</div></li>
+<li><span>전</span><div>과학기술부 국장 (기계소재심의관)</div></li>
+<li><span>전</span><div>한국부품소재진흥원 이사</div></li>
+<li><span>전</span><div>한국건설교통기술평가원 이사</div></li>
+<li><span>전</span><div>유니트론테크(주) 이사</div></li>
+<li><span>전</span><div>한국생산기술연구원 수석연구원</div></li>
+<li><span>전</span><div>공군사관학교 기계공학과 교관 (교수부 전임강사)</div></li>
+</ul></div>
+</div></section>
+
+<style>
+.tl{list-style:none;margin:0;padding:0}
+.tl li{display:grid;grid-template-columns:7em minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tl span{color:var(--mut);font-size:15px}
+</style>
+<section id="research" class="band"><div class="wrap">
+<h2>연구분야</h2>
+<div class="grid">
+<div class="card"><h3>디지털트윈 · 시뮬레이션</h3><p>생산 설비와 공정의 디지털트윈 구축, 시뮬레이션 기반 공정 분석과 최적화, 공작기계 오차 예측과 보정</p></div>
+<div class="card"><h3>정밀계측</h3><p>기어측정시스템, 비접촉 3차원 측정, 비전 기반 자세 인식</p></div>
+<div class="card"><h3>피지컬 AI · 로봇</h3><p>AI와 로봇을 결합한 피지컬 AI, 인공지능 기반 매니퓰레이터, 물류 로봇, 수술 로봇 경로 계획</p></div>
+<div class="card"><h3>기술경영·정책</h3><p>지식재산과 사업화, 창업 생태계, ODA와 과학기술정책</p></div>
+</div>
+</div></section>
+
+<style>
+.pubs{list-style:none;margin:0;padding:0;counter-reset:p}
+.pubs li{padding:16px 0 16px 3em;border-bottom:1px solid var(--line);position:relative;counter-increment:p}
+.pubs li::before{content:"[" counter(p) "]";position:absolute;left:0;color:var(--red);font-weight:500}
+.pubs em{color:var(--mut);font-style:normal;display:block;font-size:15px}
+.note{color:var(--mut);font-size:14px;margin-top:16px}
+</style>
+<section id="projects" class="band alt"><div class="wrap two">
+<div><h2>연구과제</h2><ul class="tl wide">
+<li><span>2026</span><div>정책기획연구: AESA 레이더 기반 SAR를 이용한 해양영역인지 기술개발<br><small>해양수산부</small></div></li>
+<li><span>2018–2019</span><div>ICT 기반 제조공정용 물류 로봇 시스템 개발<br><small>한국산업기술진흥원</small></div></li>
+<li><span>2018</span><div>제조라인 및 물류센터에서의 물류 자동화를 위한 인공지능 기반 이동 매니퓰레이터 개발<br><small>한국산업기술평가관리원</small></div></li>
+<li><span>2017–2019</span><div>창의산업융합 특성화 인재양성사업<br><small>한국산업기술진흥원</small></div></li>
+<li><span>2014</span><div>변화하는 환경에서 셀프리더십의 계발에 관한 연구<br><small>산학협력단</small></div></li>
+<li><span>2011</span><div>제품안전기술기반조성사업 제품안전로드맵 구축<br><small>한국제품안전협회</small></div></li>
+<li><span>2010–2011</span><div>다학제간 캡스톤디자인·융합교육프로그램 거점센터 사업<br><small>한국산업기술진흥원</small></div></li>
+<li><span>2010–2012</span><div>모바일 핵심부품 생산기반공정 플랫폼기술<br><small>한국생산기술연구원</small></div></li>
+<li><span>2008</span><div>Total Roadmap 개발<br><small>과학기술부</small></div></li>
+<li><span>2005</span><div>서울과학기술대학교 등록금 책정에 관한 연구</div></li>
+</ul>
+<h3 class="sub">이전 주요 과제</h3><ul class="tl">
+<li><span>과제</span><div>기어측정시스템의 개발<br><small>산업자원부</small></div></li>
+<li><span>과제</span><div>공작기계 열변형 측정 및 보정시스템 개발<br><small>산업자원부</small></div></li>
+<li><span>과제</span><div>서보오차평가시스템의 개발<br><small>산업자원부</small></div></li>
+<li><span>과제</span><div><a href="https://scienceon.kisti.re.kr/srch/selectPORSrchReport.do?cn=TRKO200200055285">CNC 목재 가공기의 개발</a><br><small>한국생산기술연구원 · 연구책임자</small></div></li>
+<li><span>과제</span><div>기상측정 및 보정기술의 개발<br><small>한국생산기술연구원 · 연구책임자</small></div></li>
+<li><span>과제</span><div>전자빔 용접장치 개발<br><small>기업수탁</small></div></li>
+<li><span>과제</span><div>Flip-Chip Bonding 기술개발사업<br><small>서울시</small></div></li>
+<li><span>과제</span><div>고품위 사출 성형기 제작 기술개발<br><small>중소기업청</small></div></li>
+<li><span>과제</span><div>현대 리스크사회에서 안전법제에 관한 연구<br><small>한국학술진흥재단</small></div></li>
+<li><span>과제</span><div>제품안전 연구개발 투자전략 수립<br><small>기술표준원</small></div></li>
+<li><span>과제</span><div>자동차 차체 강도, 고압 산소 탱크, 비접촉 3차원 측정기 등<br><small>산업체·정부 과제</small></div></li>
+</ul></div>
+<div><h2>자문</h2><ul class="tl wide">
+<li><span>2020</span><div>자동차 부품의 불량원인 규명과 대책</div></li>
+<li><span>2019–2020</span><div>자율자동차 기술과 영향<br><small>산학협력단</small></div></li>
+<li><span>2018–2019</span><div>자동차 성능과 구리스의 공학적 제반 기술 자문<br><small>(주)감로파인케미칼</small></div></li>
+<li><span>2018</span><div>지하철공사로 인한 공장 침하 피해 조사지원</div></li>
+</ul>
+<div style="height:40px"></div>
+<div><h2>학회 및 대외활동</h2><ul class="tl">
+<li><span>정부</span><div>국정기획위원회 자문위원</div></li>
+<li><span>정부</span><div>기획재정부 재정·예산 자문위원</div></li>
+<li><span>정부</span><div>국방부 방위사업추진위원회 위원</div></li>
+<li><span>한림원</span><div>한국과학기술한림원 정책자문위원</div></li>
+<li><span>과총</span><div>과학기술총연합회 정책연구소 정책위원</div></li>
+<li><span>학회</span><div>한국기술혁신학회 기획위원장 · 편집위원</div></li>
+<li><span>학회</span><div>혁신클러스터 학회 이사</div></li>
+<li><span>연구원</span><div>과학기술경영교육연구원 이사</div></li>
+<li><span>KISTI</span><div>기술사업화포럼 위원</div></li>
+<li><span>포럼</span><div>인천경영포럼 운영위원</div></li>
+<li><span>교내</span><div>서울과학기술대학교 교수평의회 사무처장</div></li>
+<li><span>교내</span><div>서울과학기술대학교 재정위원회 · 예산편성소위원회 위원</div></li>
+</ul>
+<p class="note">모두 역임</p></div>
+</div></div></section>
+
+<section id="pubs" class="band"><div class="wrap">
+<h2>주요 논문</h2>
+<ol class="pubs">
+<li><a href="https://scholar.kyobobook.co.kr/article/detail/4010072040859">특허 정보 기술마이닝을 활용한 국방 드론(UAS) 안전기술 동향 분석: 토픽모델링 및 IPC/CPC 융합 네트워크 기반 유망기술 도출</a><em>노순미, 권혁동 · 안전문화연구, 2026</em></li>
+<li>Current Status and Solutions for Promoting Innovative Startup in Vietnam<em>International Journal of Advanced Smart Convergence, 2021</em></li>
+<li>Trinocular Vision System을 이용한 물체 자세정보 인식 향상방안<em>한국생산제조학회지, 2017</em></li>
+<li>TRIZ 기법을 통한 휴대가 용이한 Drone 설계<em>한국생산제조학회지, 2017</em></li>
+<li>End-Effector Path Planning and Collision Avoidance for Robot-Assisted Surgery<em>International Journal of Precision Engineering and Manufacturing, 2016</em></li>
+<li>Effect of ODA on the Donor's Economy: Localization and Technological Innovation Efforts of Recipient Country and the Sectoral Differentials of Effects<em>Asian Journal of Innovation and Policy, 2015</em></li>
+</ol>
+<p class="note">1996–2003년 공작기계 오차 측정·열변형 보정·윤곽 가공 오차 보정에 관한 국제학술지 논문 다수. 전체 목록은 추가 예정입니다.</p>
+</div></section>
+
+<style>
+.wide li{grid-template-columns:9.5em minmax(0,1fr)}.tl small{color:var(--mut);font-size:14.5px}
+#projects h3.sub{margin:32px 0 4px;font-size:17px;color:var(--mut);font-weight:500}
+@media(max-width:600px){.wide li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section id="books" class="band alt"><div class="wrap two">
+<div><h2>저서</h2><ul class="tl">
+<li><span>2018</span><div>『변화하는 환경에서 셀프리더십의 개발』<br><small style="color:var(--mut)">진샘미디어</small></div></li>
+<li><span>창업</span><div>『창업하는 사람이 꼭 알아야 할 119가지 지혜』</div></li>
+<li><span>원자력</span><div>원자력 부품 검증 체계에 관한 저서</div></li>
+</ul>
+<h2 style="margin-top:40px">기고</h2><ul class="tl">
+<li><span>2014</span><div>Products Safety<br><small style="color:var(--mut)">월간 제품안전</small></div></li>
+</ul></div>
+<div><h2>특허</h2><ul class="tl">
+<li><span>등록 2011</span><div>레이저를 이용한 FPCB 접합 시스템 및 방법<br><small style="color:var(--mut)">10-1090131</small></div></li>
+<li><span>출원 2011</span><div>레이저를 이용한 FPCB 접합 시스템 및 방법<br><small style="color:var(--mut)">10-2011-0068957</small></div></li>
+</ul></div>
+</div></section>
+
+<section id="teaching" class="band"><div class="wrap">
+<h2>강의 <small style="font-size:17px;font-weight:400;color:var(--mut)">서울과학기술대학교</small></h2>
+<div class="grid">
+<div class="card"><h3>재료역학</h3><p>Mechanics of Materials</p></div>
+<div class="card"><h3>동역학</h3><p>Dynamics</p></div>
+<div class="card"><h3>기계공작법</h3><p>Manufacturing Processes</p></div>
+<div class="card"><h3>정밀계측</h3><p>Precision Measurement</p></div>
+<div class="card"><h3>인공지능 비전시스템</h3><p>AI Vision Systems</p></div>
+<div class="card"><h3>디지털트윈</h3><p>Digital Twin</p></div>
+<div class="card"><h3>R&amp;D 특허전략의 이해</h3><p>Understanding R&amp;D Patent Strategy</p></div>
+</div>
+</div></section>
+
+<style>
+#contact,#contact-en{background:var(--ink);color:var(--bg)}
+#contact h2,#contact-en h2{color:inherit}
+#contact .tl li,#contact-en .tl li{border-color:color-mix(in srgb,var(--bg) 20%,transparent)}
+#contact .tl span,#contact-en .tl span{color:color-mix(in srgb,var(--bg) 65%,transparent)}
+footer{padding:20px max(5vw,16px);font-size:14px;color:var(--mut);text-align:center}
+</style>
+<section id="media" class="band alt"><div class="wrap">
+<h2>언론·미디어</h2>
+<div class="grid">
+<a class="card" style="text-decoration:none;display:block" href="https://youtu.be/5onv8SBjGuM"><h3>▶ HOWTO 콜로키움: 신기술개발과 투자전략</h3><p>강연 영상 · YouTube에서 보기</p></a>
+</div>
+</div></section>
+
+<style>
+.faq{border-top:1px solid var(--line)}
+.faq details{border-bottom:1px solid var(--line)}
+.faq summary{list-style:none;cursor:pointer;display:flex;gap:16px;align-items:center;justify-content:space-between;min-height:56px;padding:12px 0;font-size:17.5px;font-weight:500}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";flex:none;width:30px;height:30px;border-radius:50%;border:1px solid var(--head);color:var(--head);display:grid;place-items:center;font-size:20px;line-height:1;transition:transform .2s}
+.faq details[open] summary::after{transform:rotate(45deg);background:var(--head);color:var(--bg)}
+.faq summary:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.faq p{margin:0 0 18px;color:var(--mut);max-width:70ch}
+</style>
+<section id="faq" class="band"><div class="wrap">
+<h2>자주 묻는 질문</h2>
+<div class="faq">
+<details open><summary>진로나 연구 상담도 받으시나요?</summary><p>고등학생, 대학생, 직장인 모두 상담해 드립니다. 진로, 전공 선택, 연구, 창업 등 고민이 있으면 <a href="mailto:atom@seoultech.ac.kr">atom@seoultech.ac.kr</a>로 메일을 보내 주세요. 자세한 안내는 <a href="#counsel">진로 상담</a> 코너에 있습니다.</p></details>
+<details><summary>자문이나 기술 컨설팅을 의뢰하려면 어떻게 하나요?</summary><p>이메일로 의뢰 기관, 분야, 희망 일정을 간단히 적어 보내 주시면 검토 후 회신드립니다. 제조공정과 정밀계측, 제품 불량원인 분석, 기술사업화와 특허전략 분야의 자문 경험이 있습니다.</p></details>
+<details><summary>강연이나 세미나를 요청할 수 있나요?</summary><p>가능합니다. 신기술개발과 투자전략, R&amp;D 특허전략, 제품안전, 셀프리더십과 창업 등의 주제로 강연해 왔습니다. 일시, 대상, 희망 주제를 이메일로 보내 주세요.</p></details>
+<details><summary>공동연구나 산학협력 과제를 제안하고 싶습니다.</summary><p>로봇 기반 비접촉 측정, 디지털트윈, 인공지능 비전, 물류 자동화, 기술경영과 과학기술정책 분야의 협력을 환영합니다. 과제 개요를 이메일로 보내 주시면 함께 검토하겠습니다.</p></details>
+</div>
+<p class="note">그 밖의 문의는 위의 이메일로 보내 주세요.</p>
+</div></section>
+
+<footer>© 2026 권혁동</footer>
+</div>
+<div class="en home" lang="en">
+<section id="news-en" class="band"><div class="wrap">
+<h2>News</h2>
+<ul class="news">
+<!-- News: add new items right below this line (newest first) -->
+<li><time>Aug 2026</time><div>Retired from SeoulTech and named Professor Emeritus</div></li>
+<li><time>2026</time><div>Appointed Director &amp; Head of R&amp;D Center, Ecotra Co., Ltd.</div></li>
+<li><time>2026</time><div>Paper on defense drone (UAS) safety technology trends published in the Journal of Safety Culture Research</div></li>
+<li><time>2026</time><div>Leading a Ministry of Oceans and Fisheries policy study on maritime domain awareness using AESA radar-based SAR</div></li>
+</ul>
+</div></section>
+
+<section id="cv-en" class="band alt"><div class="wrap two">
+<div><h2>Education</h2><ul class="tl">
+<li><span>Ph.D.</span><div>Mechanical Engineering, University of Manchester, UK</div></li>
+<li><span>M.S.</span><div>Mechanical Design, Seoul National University</div></li>
+<li><span>B.S.</span><div>Mechanical Design, Seoul National University</div></li>
+</ul></div>
+<div><h2>Career</h2><ul class="tl">
+<li><span>Present</span><div>Director &amp; Head of R&amp;D Center, Ecotra Co., Ltd.</div></li>
+<li><span>Present</span><div>Professor Emeritus, SeoulTech</div></li>
+<li><span>~2026</span><div>Professor, SeoulTech (retired)</div></li>
+<li><span>Former</span><div>Director, Institute of Industrial Technology Policy, SeoulTech</div></li>
+<li><span>Former</span><div>Advisor, Kim &amp; Chang</div></li>
+<li><span>Former</span><div>Director General for Machinery &amp; Materials, Ministry of Science and Technology</div></li>
+<li><span>Former</span><div>Board Member, Korea Components &amp; Materials Promotion Agency</div></li>
+<li><span>Former</span><div>Board Member, Korea Institute of Construction &amp; Transportation Technology Evaluation and Planning</div></li>
+<li><span>Former</span><div>Board Member, Unitrontech Co., Ltd.</div></li>
+<li><span>Former</span><div>Principal Researcher, Korea Institute of Industrial Technology (KITECH)</div></li>
+<li><span>Former</span><div>Instructor, Dept. of Mechanical Engineering, Korea Air Force Academy</div></li>
+</ul></div>
+</div></section>
+
+<section id="research-en" class="band"><div class="wrap">
+<h2>Research Areas</h2>
+<div class="grid">
+<div class="card"><h3>Digital Twin &amp; Simulation</h3><p>Digital twins of production equipment and processes, simulation-based process analysis and optimization, machine tool error prediction and compensation</p></div>
+<div class="card"><h3>Precision Metrology</h3><p>Gear measurement systems, non-contact 3D measurement, vision-based pose recognition</p></div>
+<div class="card"><h3>Physical AI &amp; Robotics</h3><p>Physical AI combining AI and robots, AI-based manipulators, logistics robots, surgical robot path planning</p></div>
+<div class="card"><h3>Technology Management &amp; Policy</h3><p>IP and commercialization, startup ecosystems, ODA and science &amp; technology policy</p></div>
+</div></div></section>
+
+<section id="projects-en" class="band alt"><div class="wrap two">
+<div><h2>Research Projects</h2><ul class="tl wide">
+<li><span>2026</span><div>Policy study: Maritime Domain Awareness Technology Using AESA Radar-Based SAR<br><small>Ministry of Oceans and Fisheries</small></div></li>
+<li><span>2018–2019</span><div>ICT-Based Logistics Robot System for Manufacturing Processes<br><small>Korea Institute for Advancement of Technology (KIAT)</small></div></li>
+<li><span>2018</span><div>AI-Based Mobile Manipulator for Logistics Automation in Manufacturing Lines and Distribution Centers<br><small>Korea Evaluation Institute of Industrial Technology (KEIT)</small></div></li>
+<li><span>2017–2019</span><div>Creative Industrial Convergence Talent Development Program<br><small>KIAT</small></div></li>
+<li><span>2014</span><div>A Study on Developing Self-Leadership in a Changing Environment<br><small>University-Industry Cooperation Foundation</small></div></li>
+<li><span>2011</span><div>Product Safety Roadmap (Product Safety Technology Infrastructure Program)<br><small>Korea Product Safety Association</small></div></li>
+<li><span>2010–2011</span><div>Hub Center for Multidisciplinary Capstone Design &amp; Convergence Education<br><small>KIAT</small></div></li>
+<li><span>2010–2012</span><div>Platform Technology for Production Processes of Core Mobile Components<br><small>KITECH</small></div></li>
+<li><span>2008</span><div>Total Roadmap Development<br><small>Ministry of Science and Technology</small></div></li>
+<li><span>2005</span><div>A Study on Tuition Setting at SeoulTech</div></li>
+</ul>
+<h3 class="sub">Earlier Projects</h3><ul class="tl">
+<li><span>Project</span><div>Gear Measurement System<br><small>Ministry of Commerce, Industry and Energy</small></div></li>
+<li><span>Project</span><div>Machine Tool Thermal Deformation Measurement and Compensation System<br><small>Ministry of Commerce, Industry and Energy</small></div></li>
+<li><span>Project</span><div>Servo Error Evaluation System<br><small>Ministry of Commerce, Industry and Energy</small></div></li>
+<li><span>Project</span><div><a href="https://scienceon.kisti.re.kr/srch/selectPORSrchReport.do?cn=TRKO200200055285">CNC Woodworking Machine</a><br><small>KITECH · Principal Investigator</small></div></li>
+<li><span>Project</span><div>On-Machine Measurement and Compensation Technology<br><small>KITECH · Principal Investigator</small></div></li>
+<li><span>Project</span><div>Electron Beam Welding Equipment<br><small>Industry-sponsored</small></div></li>
+<li><span>Project</span><div>Flip-Chip Bonding Technology<br><small>Seoul Metropolitan Government</small></div></li>
+<li><span>Project</span><div>High-Quality Injection Molding Machine<br><small>Small and Medium Business Administration</small></div></li>
+<li><span>Project</span><div>Safety Legislation in the Modern Risk Society<br><small>Korea Research Foundation</small></div></li>
+<li><span>Project</span><div>Product Safety R&amp;D Investment Strategy<br><small>Korean Agency for Technology and Standards</small></div></li>
+<li><span>Project</span><div>Vehicle body strength, high-pressure oxygen tanks, non-contact 3D measuring machines and more<br><small>Industry and government</small></div></li>
+</ul></div>
+<div><h2>Consulting</h2><ul class="tl wide">
+<li><span>2020</span><div>Root-Cause Analysis and Countermeasures for Automotive Part Defects</div></li>
+<li><span>2019–2020</span><div>Autonomous Vehicle Technology and Its Impact<br><small>University-Industry Cooperation Foundation</small></div></li>
+<li><span>2018–2019</span><div>Engineering Consulting on Vehicle Performance and Grease<br><small>Gamro Fine Chemical Co., Ltd.</small></div></li>
+<li><span>2018</span><div>Damage Investigation of Factory Subsidence Caused by Subway Construction</div></li>
+</ul>
+<div style="height:40px"></div>
+<div><h2>Professional Service</h2><ul class="tl">
+<li><span>Gov.</span><div>Advisory Member, State Affairs Planning Committee</div></li>
+<li><span>Gov.</span><div>Fiscal &amp; Budget Advisor, Ministry of Economy and Finance</div></li>
+<li><span>Gov.</span><div>Member, Defense Acquisition Program Promotion Committee, Ministry of National Defense</div></li>
+<li><span>KAST</span><div>Policy Advisor, Korean Academy of Science and Technology</div></li>
+<li><span>KOFST</span><div>Policy Fellow, Policy Research Institute, Korean Federation of Science and Technology Societies</div></li>
+<li><span>Society</span><div>Planning Chair &amp; Editorial Board, Korea Technology Innovation Society</div></li>
+<li><span>Society</span><div>Board Member, Innovation Cluster Society</div></li>
+<li><span>Institute</span><div>Board Member, Institute of Science &amp; Technology Management Education</div></li>
+<li><span>KISTI</span><div>Member, Technology Commercialization Forum</div></li>
+<li><span>Forum</span><div>Steering Committee Member, Incheon Management Forum</div></li>
+<li><span>SeoulTech</span><div>Secretary General, Faculty Senate</div></li>
+<li><span>SeoulTech</span><div>Member, Finance Committee &amp; Budget Subcommittee</div></li>
+</ul>
+<p class="note">All former positions</p></div>
+</div></div></section>
+
+<section id="pubs-en" class="band"><div class="wrap">
+<h2>Selected Publications</h2>
+<ol class="pubs">
+<li><a href="https://scholar.kyobobook.co.kr/article/detail/4010072040859">Analysis of Defense Drone (UAS) Safety Technology Trends Using Patent Technology Mining: Identifying Promising Technologies with Topic Modeling and IPC/CPC Convergence Networks</a><em>Noh S.-M., Kwon H.-D. · Journal of Safety Culture Research, 2026 (in Korean)</em></li>
+<li>Current Status and Solutions for Promoting Innovative Startup in Vietnam<em>International Journal of Advanced Smart Convergence, 2021</em></li>
+<li>Improving Object Pose Recognition Using a Trinocular Vision System<em>Journal of the Korean Society of Manufacturing Technology Engineers, 2017 (in Korean)</em></li>
+<li>Design of a Portable Drone Using TRIZ<em>Journal of the Korean Society of Manufacturing Technology Engineers, 2017 (in Korean)</em></li>
+<li>End-Effector Path Planning and Collision Avoidance for Robot-Assisted Surgery<em>International Journal of Precision Engineering and Manufacturing, 2016</em></li>
+<li>Effect of ODA on the Donor's Economy: Localization and Technological Innovation Efforts of Recipient Country and the Sectoral Differentials of Effects<em>Asian Journal of Innovation and Policy, 2015</em></li>
+</ol>
+<p class="note">Numerous international journal papers (1996–2003) on machine tool error measurement, thermal deformation compensation and contouring error compensation.</p>
+</div></section>
+
+<section id="books-en" class="band alt"><div class="wrap two">
+<div><h2>Books</h2><ul class="tl">
+<li><span>2018</span><div><i>Developing Self-Leadership in a Changing Environment</i><br><small>Jinsaem Media (in Korean)</small></div></li>
+<li><span>Startups</span><div><i>119 Pieces of Wisdom Every Entrepreneur Should Know</i><br><small>In Korean</small></div></li>
+<li><span>Nuclear</span><div>A book on verification systems for nuclear power plant components</div></li>
+</ul>
+<h2 style="margin-top:40px">Articles</h2><ul class="tl">
+<li><span>2014</span><div>Products Safety<br><small>Monthly Product Safety</small></div></li>
+</ul></div>
+<div><h2>Patents</h2><ul class="tl">
+<li><span>Granted 2011</span><div>FPCB Bonding System and Method Using Laser<br><small>KR 10-1090131</small></div></li>
+<li><span>Filed 2011</span><div>FPCB Bonding System and Method Using Laser<br><small>KR 10-2011-0068957</small></div></li>
+</ul></div>
+</div></section>
+
+<section id="teaching-en" class="band"><div class="wrap">
+<h2>Teaching <small style="font-size:17px;font-weight:400;color:var(--mut)">SeoulTech</small></h2>
+<div class="grid">
+<div class="card"><h3>Mechanics of Materials</h3></div><div class="card"><h3>Dynamics</h3></div><div class="card"><h3>Manufacturing Processes</h3></div><div class="card"><h3>Precision Measurement</h3></div><div class="card"><h3>AI Vision Systems</h3></div><div class="card"><h3>Digital Twin</h3></div><div class="card"><h3>Understanding R&amp;D Patent Strategy</h3></div>
+</div></div></section>
+
+<section id="media-en" class="band alt"><div class="wrap">
+<h2>Media</h2>
+<div class="grid">
+<a class="card" style="text-decoration:none;display:block" href="https://youtu.be/5onv8SBjGuM"><h3>▶ HOWTO Colloquium: New Technology Development and Investment Strategy</h3><p>Lecture video on YouTube (in Korean)</p></a>
+</div></div></section>
+
+<section id="faq-en" class="band"><div class="wrap">
+<h2>FAQ</h2>
+<div class="faq">
+<details open><summary>Do you offer career or research advice?</summary><p>Yes, for high school students, university students and working professionals alike. For questions about careers, choosing a major, research or starting a business, please email <a href="mailto:atom@seoultech.ac.kr">atom@seoultech.ac.kr</a>.</p></details>
+<details><summary>How can I request consulting or technical advice?</summary><p>Please email a short note with your organization, topic and preferred schedule, and I will reply after review. Areas include manufacturing processes, precision metrology, root-cause analysis of product defects, and technology commercialization and patent strategy.</p></details>
+<details><summary>Can I invite you for a lecture or seminar?</summary><p>Yes. Past topics include new technology development and investment strategy, R&amp;D patent strategy, product safety, self-leadership and entrepreneurship. Please email the date, audience and preferred topic.</p></details>
+<details><summary>I would like to propose joint research or an industry-academia project.</summary><p>Collaboration is welcome in robot-based non-contact measurement, digital twins, AI vision, logistics automation, and technology management and S&amp;T policy. Please send a project outline by email.</p></details>
+</div>
+<p class="note">For anything else, please email <a href="mailto:atom@seoultech.ac.kr">atom@seoultech.ac.kr</a>.</p>
+</div></section>
+
+<footer>© 2026 KWON Hyuk-Dong</footer>
+</div>
+
+<div id="counsel-view">
+<style>
+#counsel-view .band:nth-of-type(even){background:var(--soft)}
+.ch{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.ch h1{font-size:clamp(34px,5vw,52px);line-height:1.08;margin:0 0 20px;text-wrap:balance}
+.ch p{margin:0 0 14px;max-width:62ch}.ch b{color:var(--ink)}
+.kick{display:inline-block;color:var(--red);font-weight:500;margin-bottom:12px}
+.btn{display:inline-flex;align-items:center;min-height:48px;padding:0 22px;border-radius:10px;background:var(--red);color:#fff;font-weight:500;text-decoration:none;margin-top:10px}
+.road{position:relative;min-height:320px;aspect-ratio:1.3;border-radius:14px;overflow:hidden;background:light-dark(#e8f0fc,#13202e)}
+.road svg{position:absolute;inset:0;width:100%;height:100%}
+#sun{animation:rise 6s ease-in-out infinite alternate}@keyframes rise{from{transform:translateY(6px)}to{transform:translateY(-6px)}}
+#walk{offset-path:path("M70 350 C150 300 120 250 210 225 S330 190 300 150 S380 105 420 90");animation:walk 9s linear infinite}@keyframes walk{from{offset-distance:0%}to{offset-distance:100%}}
+.who{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:16px}
+.who .card{display:flex;flex-direction:column;gap:10px;padding:24px}
+.who .tag{align-self:flex-start;font-size:14px;font-weight:500;color:var(--head);border:1px solid var(--head);border-radius:99px;padding:2px 12px}
+.who h3{font-size:20px;line-height:1.35}
+@media(max-width:760px){.ch{grid-template-columns:1fr}.road{min-height:240px}}
+</style>
+
+<section class="band"><div class="wrap ch">
+<div>
+<span class="kick">진로 상담</span>
+<h1>20년 뒤 어떤 삶을 살고 싶나요?</h1>
+<p>당장의 입시, 취업, 이직 문제를 해결하는 것도 중요합니다. 하지만 20년 뒤 <b>어떤 일을 하고, 어디에서 일하고 생활하며, 누구와 어떤 삶을 꾸려 가고 싶은지</b> 먼저 그려 보면 오늘의 선택을 판단하는 기준이 달라집니다.</p>
+<p>미래를 지금 확정하자는 뜻은 아닙니다. 원하는 삶의 방향에서 오늘을 돌아보면, 이미 갖춘 강점과 보완할 역량, 나에게 맞는 일터와 생활환경이 조금 더 분명해집니다. 필요하다면 배우자나 가족과 함께 꾸려 갈 삶도 진로와 별개로 떼어 놓지 않고 살펴봅니다.</p>
+<a class="btn" href="#counsel-apply">진로 상담 신청</a>
+</div>
+<div class="road" aria-label="오늘에서 20년 뒤로 이어지는 길을 그린 그림">
+<svg viewBox="0 0 500 380" fill="none">
+<g id="sun"><circle cx="420" cy="70" r="34" fill="#f5b700" fill-opacity=".9"/><circle cx="420" cy="70" r="50" fill="#f5b700" fill-opacity=".18"/></g>
+<path d="M0 150 C90 120 170 140 250 118 S400 95 500 110 V380 H0Z" fill="var(--head)" fill-opacity=".14"/>
+<path d="M0 220 C110 180 220 215 320 180 S440 170 500 175 V380 H0Z" fill="var(--head)" fill-opacity=".22"/>
+<path d="M0 300 C120 260 260 300 500 250 V380 H0Z" fill="var(--head)" fill-opacity=".32"/>
+<path d="M70 350 C150 300 120 250 210 225 S330 190 300 150 S380 105 420 90" stroke="var(--bg)" stroke-width="26" stroke-linecap="round"/>
+<path d="M70 350 C150 300 120 250 210 225 S330 190 300 150 S380 105 420 90" stroke="var(--mut)" stroke-width="2" stroke-dasharray="8 9"/>
+<g font-size="15" font-weight="500" fill="var(--ink)">
+<g transform="translate(150 286)"><rect x="-4" y="-22" width="78" height="30" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="35" y="-2" text-anchor="middle">어떤 일</text></g>
+<g transform="translate(252 196)"><rect x="-4" y="-22" width="70" height="30" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="31" y="-2" text-anchor="middle">어디서</text></g>
+<g transform="translate(330 140)"><rect x="-4" y="-22" width="70" height="30" rx="6" fill="var(--bg)" stroke="var(--line)"/><text x="31" y="-2" text-anchor="middle">누구와</text></g>
+</g>
+<path d="M420 90V48" stroke="var(--ink)" stroke-width="2.5"/><path d="M420 48l30 9-30 9z" fill="var(--red)"/>
+<text x="436" y="112" font-size="15" font-weight="700" fill="var(--ink)">20년 뒤</text>
+<text x="40" y="372" font-size="15" font-weight="700" fill="var(--ink)">오늘</text>
+<g id="walk"><circle r="9" fill="var(--red)"/><circle r="16" fill="var(--red)" fill-opacity=".2"/></g>
+</svg>
+</div>
+</div></section>
+
+<section class="band" id="counsel-who"><div class="wrap">
+<h2>누구와 무엇을 살펴보나요</h2>
+<div class="who">
+<div class="card"><span class="tag">고등학생 · 학부모</span><h3>어떤 대학과 전공이 나에게 맞을까요?</h3><p>학생의 흥미와 강점, 본인과 학부모의 기대, 지원 가능성을 함께 살펴봅니다. 합격 가능성뿐 아니라 전공에서 실제로 배우는 내용과 졸업 후 진로를 비교합니다.</p></div>
+<div class="card"><span class="tag">대학생 · 대학원생</span><h3>졸업 후 취업할까요, 더 공부할까요?</h3><p>원하는 일에 필요한 역량과 현재의 준비 상태를 비교합니다. 진학을 고민한다면 학위가 앞으로 하고 싶은 일에 어떻게 쓰일지도 살펴봅니다.</p></div>
+<div class="card"><span class="tag">졸업생 · 직장인</span><h3>지금의 경력을 어떻게 이어갈까요?</h3><p>현재 분야에서 전문성을 쌓는 길과 다른 직무·산업으로 옮기는 길을 비교합니다. 직무와 보상뿐 아니라 일할 곳, 살고 싶은 지역, 가족과의 생활 등도 함께 고려합니다.</p></div>
+</div>
+</div></section>
+
+<style>
+.cases{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:16px;align-items:start}
+.case{background:var(--bg);border:1px solid var(--line);border-radius:12px}
+.case summary{list-style:none;cursor:pointer;padding:22px 24px;display:grid;gap:8px}
+.case summary::-webkit-details-marker{display:none}
+.case .who-l{font-size:14px;color:var(--red);font-weight:500}
+.case h3{font-size:19px;line-height:1.35}
+.case .sum{color:var(--mut);font-size:15.5px;margin:0}
+.case .more{font-size:14px;color:var(--head);font-weight:500}
+.case[open] .more{display:none}
+.case summary:focus-visible{outline:2px solid var(--red);outline-offset:2px;border-radius:12px}
+.steps{list-style:none;margin:0;padding:0 24px 22px;display:grid;gap:0}
+.steps li{display:grid;grid-template-columns:6.5em minmax(0,1fr);gap:12px;padding:12px 0;border-top:1px solid var(--line)}
+.steps b{color:var(--head);font-weight:500}
+@media(max-width:600px){.steps li{grid-template-columns:1fr;gap:2px}}
+</style>
+<section class="band" id="counsel-cases"><div class="wrap">
+<h2>상담 사례</h2>
+<div class="cases">
+<details class="case"><summary><span class="who-l">A군 · 전공 선택</span><h3>나의 강점을 살릴 수 있는 공학 전공을 고르다</h3><p class="sum">전기·전자와 기계공학을 비교한 끝에 기계공학과에 진학했고, 이후 미국에서 박사학위를 받았습니다.</p><span class="more">자세히 보기 +</span></summary>
+<ol class="steps"><li><b>고민</b><div>전기·전자와 기계공학 중 어느 전공을 택할지</div></li><li><b>선택 기준</b><div>지원 가능성, 외국어 역량과 폭넓은 시야, 전공 적응과 졸업 후 진로</div></li><li><b>선택과 현재</b><div>기계공학과에 진학한 뒤 미국에서 박사학위를 받았습니다.</div></li></ol></details>
+<details class="case"><summary><span class="who-l">B양 · 취업과 박사 진학</span><h3>박사 진학에 앞서 현장 경험을 택하다</h3><p class="sum">박사과정에 바로 진학하기보다 국내 배터리 기업에 취업해 실무 경력을 쌓는 길을 선택했습니다.</p><span class="more">자세히 보기 +</span></summary>
+<ol class="steps"><li><b>고민</b><div>추천받은 분야로 박사과정에 바로 진학할지, 먼저 취업할지</div></li><li><b>선택 기준</b><div>추천받은 연구 분야의 학문적 장점과 졸업 후 취업 선택지</div></li><li><b>선택과 현재</b><div>국내 배터리 기업에 취업해 실무 경력을 쌓고 있습니다.</div></li></ol></details>
+<details class="case"><summary><span class="who-l">C양 · 공직에서 법률 분야로</span><h3>공직 이후, 법률 분야에서 어떤 길을 갈까</h3><p class="sum">로스쿨 진학 후 법원과 로펌, 전문 분야 선택을 상담했고, 현재 대형 로펌에서 일하고 있습니다.</p><span class="more">자세히 보기 +</span></summary>
+<ol class="steps"><li><b>고민</b><div>공직에 계속 머물지, 법률 분야로 옮길지</div></li><li><b>선택 기준</b><div>공직에서의 성장 가능성과 자신이 원하는 일·생활 여건</div></li><li><b>선택과 현재</b><div>로스쿨에 진학한 뒤 법원과 로펌, 전문 분야 선택을 상담했고, 현재 대형 로펌에서 일하고 있습니다.</div></li></ol></details>
+<details class="case"><summary><span class="who-l">D씨 · 직무 전환 준비 중</span><h3>기구 설계 경험을 피지컬 AI로 확장하다</h3><p class="sum">7~8년의 기구 설계 경험에 AI 역량을 더하기 위해 휴직 후 대학원에 진학했습니다.</p><span class="more">자세히 보기 +</span></summary>
+<ol class="steps"><li><b>고민</b><div>7~8년의 기구 설계 경력에 AI 역량을 어떻게 더할지</div></li><li><b>선택 기준</b><div>장기 목표인 피지컬 AI 분야 창업</div></li><li><b>선택과 현재</b><div>휴직 후 대학원에 진학해 석사과정에서 전환을 준비하고 있습니다.</div></li></ol></details>
+</div>
+<p class="note">사례는 당사자가 동의한 범위에서 공개하며, 개인을 알아볼 수 있는 정보는 필요한 만큼만 담았습니다.</p>
+</div></section>
+
+<style>
+.me{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:start}
+.me img{width:150px;height:150px;border-radius:50%;object-fit:cover}
+.me h2{max-width:24ch}.me p{margin:0 0 14px;max-width:68ch}
+.me blockquote{margin:20px 0 0;padding:16px 20px;border-left:4px solid var(--head);background:var(--bg);border-radius:0 10px 10px 0;font-weight:500}
+@media(max-width:600px){.me{grid-template-columns:1fr}.me img{width:120px;height:120px}}
+</style>
+<section class="band" id="counsel-me"><div class="wrap me">
+<img id="cphoto" alt="권혁동 프로필 사진">
+<div>
+<h2>교육·연구·공직·법률 실무 경험을 바탕으로 진로를 함께 살펴봅니다</h2>
+<p>서울과학기술대학교에서 25년간 교수로 재직했습니다. 한국생산기술연구원에서 수석연구원으로, 정부에서 국장급 고위공무원으로, 김앤장 법률사무소에서 고문으로 일했습니다.</p>
+<p>여러 사람의 진로를 자문하고 정부와 민간 부문의 시험 출제 및 채용 면접에 참여하면서, 선발 과정에서 어떤 역량을 살피는지와 사람들이 각자의 분야에서 어떻게 성장하는지를 지켜봤습니다.</p>
+<p>진로를 대신 정하기보다, 그 답에 비춰 현재의 준비 상태를 점검하고 다음에 무엇을 할지 정리하는 것이 상담의 목적입니다.</p>
+<blockquote>“지금 어디에 들어갈 수 있는가?”뿐 아니라<br>“그 선택을 통해 어떤 일을 하며 어떤 삶을 살고 싶은가?”를 함께 묻습니다.</blockquote>
+</div>
+</div></section>
+
+<style>
+.flow{list-style:none;margin:0 0 8px;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;counter-reset:f}
+.flow li{counter-increment:f;background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:20px}
+.flow li::before{content:counter(f);display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--head);color:var(--bg);font-weight:700;margin-bottom:12px}
+.flow b{display:block;font-size:18px;margin-bottom:6px}.flow p{margin:0;color:var(--mut);font-size:15.5px}
+.apply{margin-top:36px;display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);background:var(--ink);color:var(--bg);border-radius:16px;padding:clamp(24px,4vw,44px)}
+.apply h2{color:inherit}.apply p{margin:0 0 16px}
+.apply ol{margin:0;padding-left:1.3em;display:grid;gap:8px}
+.pay{list-style:none;margin:0;padding:0}
+.pay li{display:grid;grid-template-columns:5.5em minmax(0,1fr);gap:10px;padding:12px 0;border-bottom:1px solid color-mix(in srgb,var(--bg) 22%,transparent)}
+.pay span{opacity:.7}.pay a{color:inherit}.pay .num{font-size:19px;font-weight:700;letter-spacing:.02em;white-space:nowrap}
+.cp{margin-left:8px;min-height:36px;padding:0 12px;border-radius:8px;border:1px solid color-mix(in srgb,var(--bg) 45%,transparent);background:none;color:inherit;font:inherit;font-size:14px;cursor:pointer}
+.cp:focus-visible{outline:2px solid var(--red);outline-offset:2px}
+.blank{opacity:.6}
+@media(max-width:760px){.flow,.apply{grid-template-columns:1fr}}
+</style>
+<section class="band" id="counsel-apply"><div class="wrap">
+<h2>상담은 이렇게 진행됩니다</h2>
+<ol class="flow">
+<li><b>지금의 고민 확인</b><p>가장 고민되는 선택이 무엇인지부터 확인합니다.</p></li>
+<li><b>20년 뒤 그려 보기</b><p>원하는 일과 생활을 그려 봅니다. 장기 목표가 아직 뚜렷하지 않다면 일과 생활에서 중요하게 여기는 조건부터 살펴봅니다.</p></li>
+<li><b>오늘의 할 일 정리</b><p>그 방향에 비춰 현재 선택지, 준비 상태, 다음에 확인하고 실행할 일을 정리합니다.</p></li>
+</ol>
+<div class="apply">
+<div>
+<h2>진로 상담 신청</h2>
+<p><b>상담을 원하는 본인뿐 아니라 부모님이나 가족도 신청할 수 있습니다.</b> 아래 세 가지를 적어 이메일로 보내 주세요. 부모님이나 가족이 신청하는 경우에는 상담 대상자와의 관계도 함께 적어 주세요.</p>
+<ol>
+<li><b>현재 상황</b>: 상담 대상자의 재학·졸업·재직 등 현재 상황</li>
+<li><b>고민</b>: 가장 고민되는 진로 문제나 비교하고 있는 선택지</li>
+<li><b>연락처</b>: 회신받을 수 있는 연락처</li>
+</ol>
+</div>
+<ul class="pay">
+<li><span>신청 메일</span><div><a href="mailto:atom@seoultech.ac.kr?subject=%EC%A7%84%EB%A1%9C%20%EC%83%81%EB%8B%B4%20%EC%8B%A0%EC%B2%AD">atom@seoultech.ac.kr</a><button class="cp" type="button" data-copy="atom@seoultech.ac.kr">복사</button></div></li>
+<li><span>상담비</span><div><b>10,000원</b><br><small style="opacity:.75">상담 신청의 오·남용을 막기 위해 받습니다.</small></div></li>
+<li><span>입금 계좌</span><div><span class="num">농협 1203 12 020205</span><button class="cp" type="button" data-copy="1203 12 020205">복사</button></div></li>
+<li><span>예금주</span><div><b>권혁동</b></div></li>
+</ul>
+</div>
+</div></section>
+<footer>© 2026 권혁동</footer>
+</div>
+<div id="rnd-view">
+<style>
+#rnd-view .band:nth-of-type(even){background:var(--soft)}
+.rh{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,56px);align-items:center}
+.rh h1{font-size:clamp(32px,4.6vw,50px);line-height:1.1;margin:0 0 18px;text-wrap:balance}
+.rh p{margin:0 0 14px;max-width:62ch}
+.stats{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:22px 0 0}
+.stat{border:1px solid var(--line);border-radius:12px;padding:16px 18px;background:var(--bg)}
+.stat b{display:block;font-size:clamp(26px,3.4vw,36px);line-height:1.1;color:var(--head);white-space:nowrap}
+.stat span{font-size:14.5px;color:var(--mut)}
+.cyc{position:relative;aspect-ratio:1;max-width:460px;width:100%;justify-self:center}
+.cyc svg{position:absolute;inset:0;width:100%;height:100%}
+#orb{offset-path:path("M200 60 A140 140 0 1 1 199.9 60");animation:orb 8s linear infinite}@keyframes orb{to{offset-distance:100%}}
+@media(max-width:760px){.rh{grid-template-columns:1fr}.cyc{max-width:340px}}
+</style>
+<section class="band"><div class="wrap rh">
+<div>
+<span class="kick">R&amp;D 가이드</span>
+<h1>중소기업 연구개발, 어떻게 하면 잘할 수 있을까</h1>
+<p>2027년 정부 연구개발 예산은 39.4조 원으로 확정되었고, 민간 연구개발 투자도 120조 원 안팎에 이르고 있습니다. 대학에서도 많은 연구가 진행되고 있습니다.</p>
+<p>여기서는 특히 <b>민간 중소기업이 연구개발을 효과적으로 하는 방법</b>을 열 가지 가이드라인으로 정리했습니다.</p>
+<div class="stats">
+<div class="stat"><b>39.4조 원</b><span>2027년 정부 R&amp;D 예산 (전년 대비 11% 증가)</span></div>
+<div class="stat"><b>120조 원 안팎</b><span>민간 R&amp;D 투자 규모</span></div>
+</div>
+</div>
+<div class="cyc" aria-label="기획, 실행, 결과 도출, 사업화가 이어지는 연구개발 선순환 고리 그림">
+<svg viewBox="0 0 400 400" fill="none">
+<circle cx="200" cy="200" r="140" stroke="var(--line)" stroke-width="14"/>
+<defs><marker id="ah" viewBox="0 0 10 10" refX="6" refY="5" markerWidth="5" markerHeight="5" orient="auto"><path d="M0 0L10 5L0 10z" fill="var(--head)"/></marker></defs>
+<path d="M270.0 78.8A140 140 0 0 1 323.6 134.3" stroke="var(--head)" stroke-width="3" marker-end="url(#ah)"/><path d="M321.2 270.0A140 140 0 0 1 265.7 323.6" stroke="var(--head)" stroke-width="3" marker-end="url(#ah)"/><path d="M130.0 321.2A140 140 0 0 1 76.4 265.7" stroke="var(--head)" stroke-width="3" marker-end="url(#ah)"/><path d="M78.8 130.0A140 140 0 0 1 134.3 76.4" stroke="var(--head)" stroke-width="3" marker-end="url(#ah)"/>
+<g id="orb"><circle r="9" fill="var(--red)"/><circle r="17" fill="var(--red)" fill-opacity=".2"/></g>
+<text x="200" y="192" text-anchor="middle" font-size="16" fill="var(--mut)">중소기업 R&amp;D</text>
+<text x="200" y="222" text-anchor="middle" font-size="26" font-weight="700" fill="var(--ink)">선순환</text>
+<g font-size="17" font-weight="700" text-anchor="middle">
+<g transform="translate(200 60)"><rect x="-52" y="-24" width="104" height="48" rx="24" fill="var(--head)"/><text y="6" fill="var(--bg)">① 기획</text></g>
+<g transform="translate(340 200)"><rect x="-52" y="-24" width="104" height="48" rx="24" fill="#f5b700"/><text y="6" fill="#142027">② 실행</text></g>
+<g transform="translate(200 340)"><rect x="-64" y="-24" width="128" height="48" rx="24" fill="var(--red)"/><text y="6" fill="#fff">③ 결과 도출</text></g>
+<g transform="translate(60 200)"><rect x="-52" y="-24" width="104" height="48" rx="24" fill="var(--ink)"/><text y="6" fill="var(--bg)">④ 사업화</text></g>
+</g>
+</svg>
+</div>
+</div></section>
+
+<style>
+.tips{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,340px),1fr));gap:16px;counter-reset:t}
+.tips li{counter-increment:t;background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:22px 24px;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 16px;align-content:start}
+.tips li::before{content:counter(t,decimal-leading-zero);grid-row:span 2;font-size:28px;font-weight:700;line-height:1;color:var(--head)}
+.tips h3{font-size:19px;line-height:1.35;margin:0}
+.tips p{margin:6px 0 0;color:var(--mut);font-size:15.5px}
+.tips li.key{border-color:var(--red);box-shadow:inset 4px 0 0 var(--red)}.tips li.key::before{color:var(--red)}
+.tips .flag{display:inline-block;margin-left:6px;font-size:13px;font-weight:500;color:var(--red);vertical-align:middle}
+</style>
+<section class="band"><div class="wrap">
+<h2>열 가지 가이드라인</h2>
+<ol class="tips">
+<li><h3>기업부설연구소를 만드세요</h3><p>부설연구소를 만들면 세제 혜택과 다양한 정보 지원을 받을 수 있습니다. 정부 연구과제를 수주할 수 있고, 관련 장비와 공간을 지원하는 제도도 많습니다.</p></li>
+<li><h3>외부 역량을 적극 활용하세요</h3><p>중소기업은 인력과 역량이 제한적입니다. 관련 기업, 정부출연연구소, 대학 등 외부 자원을 잘 활용하는 것이 바람직합니다. 잘하는 분야에 집중하고 나머지는 아웃소싱하는 것도 방법입니다.</p></li>
+<li><h3>연구 분야를 넓히지 마세요</h3><p>범위가 너무 넓으면 부실해지기 쉽고 성공 가능성이 낮아집니다. 서브 어셈블리 정도 수준으로 전문화해 특화하는 것이 유리합니다. 품질과 성과를 내기 좋고, 인력 관리에도 도움이 됩니다.</p></li>
+<li><h3>정부 지원 제도를 잘 이용하세요</h3><p>정부 정책자금과 중소벤처기업부, 산업통상자원부 등의 연구개발 지원이 많이 나옵니다. 혼자서 어렵다면 컨소시엄을 잘 구성해 함께 도전하세요.</p></li>
+<li><h3>연구 기획 단계부터 참여하세요</h3><p>기획 단계에 적극적으로 참여하면 혼자 하기 어려운 분야라도 초기에 진입하기 쉽습니다. 관련 전문가 그룹을 만나기도 쉬워집니다.</p></li>
+<li><h3>지식재산권을 확보하고 활용하세요</h3><p>자기 분야의 지식재산권을 직접 창출하거나 구매하고, 전용실시권이나 통상실시권을 확보해 사업을 할 수 있습니다. 의외로 지식재산권에 대해 모르는 부분이 많은데, 잘 활용하면 큰 힘이 됩니다.</p></li>
+<li><h3>남이 했다고 포기하지 마세요</h3><p>비슷한 연구라도 꼭 같지는 않습니다. 다른 사람과의 차별점을 살려 시장을 넓힐 수 있다면, 유사하거나 같은 주제의 연구도 얼마든지 할 수 있습니다.</p></li>
+<li><h3>실용신안과 디자인권도 챙기세요</h3><p>기술이 단순해 특허가 되지 않더라도 실용신안이나 디자인권으로 충분히 보호되는 경우가 있습니다. 시장에서 비교우위를 확보하려면 이런 권리도 잘 관리해야 합니다.</p></li>
+<li class="key"><h3>사람이 가장 중요합니다<span class="flag">핵심</span></h3><p>중소기업은 인건비에 한계가 있어 일정 기간이 지나면 다른 회사로 옮기는 경우가 많습니다. 적절한 보상과 동기부여 장치를 항상 갖추지 않으면 좋은 인재를 확보하기 어렵습니다.</p></li>
+<li><h3>감당할 수 있는 규모로 시작하세요</h3><p>사업화까지 시간이 오래 걸리거나 대규모 설비가 필요한 연구보다는, 큰 자본 투자 없이도 진행할 수 있는 프로젝트와 상품, 서비스를 개발하는 것이 중요합니다.</p></li>
+</ol>
+</div></section>
+
+<section class="band"><div class="wrap" style="max-width:820px;margin:0 auto">
+<div>
+<h2>기획 → 실행 → 결과 도출 → 사업화</h2>
+<p>이 선순환 고리를 잘 엮어 가는 것이 중소기업 연구개발의 가장 중요한 과제입니다. 사업화의 성과가 다음 기획의 밑거름이 되도록 각 단계를 이어 가세요.</p>
+<p class="note" style="margin-top:22px">글 · 권혁동 (KWON HD, PhD) · 정부 예산 수치는 과학기술정보통신부 2026년 12월 발표 기준</p>
+</div>
+</div></section>
+<style>
+.fields{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:14px}
+.fields li{background:var(--bg);border:1px solid var(--line);border-top:3px solid var(--head);border-radius:12px;padding:18px 20px}
+.fields h3{font-size:18px;margin:0 0 6px}.fields p{margin:0;color:var(--mut);font-size:15.5px}
+.lead{font-size:18px;max-width:64ch;margin:0 0 28px}
+</style>
+<section class="band" id="rnd-consult"><div class="wrap">
+<span class="kick">R&amp;D 자문</span>
+<h2>연구개발 자문</h2>
+<p class="lead">연구개발 과제의 기획과 제안서 작성부터 과제 수행 중 발생하는 문제의 해결, 지식재산권 확보와 기술사업화까지 자문합니다.</p>
+<h3 style="font-size:20px;margin:0 0 14px">자문 분야</h3>
+<ul class="fields">
+<li><h3>연구개발 과제 기획</h3><p>연구 주제, 목표 및 추진 방향 검토</p></li>
+<li><h3>연구과제 제안서 작성</h3><p>제안서 구성 및 주요 내용 검토</p></li>
+<li><h3>연구개발 수행</h3><p>연구개발 진행 과정 및 추진 방향 자문</p></li>
+<li><h3>연구개발 애로사항 해결</h3><p>과제 수행 중 발생한 문제를 파악하고 해결 방안 모색</p></li>
+<li><h3>관련 기업 및 전문기관 탐색</h3><p>과제 수행에 필요한 협력 기업이나 전문기관 탐색</p></li>
+<li><h3>미래기술 및 비즈니스 모델</h3><p>유망 기술과 적용 분야, 비즈니스 모델 검토</p></li>
+<li><h3>정책 및 기획과제</h3><p>관련 정책 및 기획과제 참여 방향 검토</p></li>
+<li><h3>지식재산권 조사 및 확보 방안</h3><p>관련 선행특허와 유사 기술을 조사하고, 연구 성과를 보호하기 위한 특허 출원 등 권리 확보 방안 검토</p></li>
+<li><h3>기술사업화</h3><p>보유 기술이나 연구 성과를 사업화하는 방법과 추진 방향 검토</p></li>
+</ul>
+<div class="apply">
+<div>
+<h2>자문 신청</h2>
+<p>아래 내용을 작성해 이메일로 보내 주세요.</p>
+<ol>
+<li><b>자문 의뢰자 연락처</b>: 회신 가능한 전화번호</li>
+<li><b>자문이 필요한 내용</b>: 현재 진행 상황과 자문받고 싶은 사항</li>
+</ol>
+</div>
+<ul class="pay">
+<li><span>신청 메일</span><div><a href="mailto:kwonphd@naver.com?subject=%EC%97%B0%EA%B5%AC%EA%B0%9C%EB%B0%9C%20%EC%9E%90%EB%AC%B8%20%EC%8B%A0%EC%B2%AD">kwonphd@naver.com</a><button class="cp" type="button" data-copy="kwonphd@naver.com">복사</button></div></li>
+<li><span>필수 기재</span><div>연락처(전화번호), 자문이 필요한 내용</div></li>
+</ul>
+</div>
+</div></section>
+<footer>© 2026 권혁동</footer>
+</div>
+
+<script>{
+const H=document.documentElement,B=document.getElementById('lang');
+const set=l=>{H.dataset.lang=l;H.lang=l;B.textContent=l==='en'?'한국어':'English';document.title=l==='en'?'KWON Hyuk-Dong, Paul':'권혁동 교수 홈페이지';try{localStorage.setItem('lang',l)}catch(e){}};
+let l='ko';try{l=localStorage.getItem('lang')||'ko'}catch(e){}
+if(location.hash==='#en')l='en';if(location.hash==='#ko')l='ko';
+set(l);
+B.addEventListener('click',()=>{set(H.dataset.lang==='en'?'ko':'en');scrollTo({top:0})});
+const route=()=>{const h=location.hash,v=h.startsWith('#counsel')?'counsel':h.startsWith('#rnd')?'rnd':'home',was=H.dataset.view||'home';H.dataset.view=v;if(h==='#counsel'||h==='#rnd'||(v!==was&&!h.slice(1)))scrollTo({top:0});else if(v!==was){const t=document.getElementById(h.slice(1));if(t)t.scrollIntoView({behavior:'instant'})}};
+const cp=document.getElementById('cphoto'),hp=document.querySelector('header .photo');if(cp&&hp)cp.src=hp.src;
+route();addEventListener('hashchange',route);
+addEventListener('load',()=>{const t=location.hash.length>1&&document.getElementById(location.hash.slice(1));if(t)t.scrollIntoView({behavior:'instant'})});
+document.querySelectorAll('.cp').forEach(b=>b.addEventListener('click',async()=>{const t=b.textContent;try{await navigator.clipboard.writeText(b.dataset.copy);b.textContent='복사됨'}catch(e){b.textContent='길게 눌러 복사'}setTimeout(()=>b.textContent=t,1600)}));
+addEventListener('hashchange',()=>{if(location.hash==='#en')set('en');if(location.hash==='#ko')set('ko')});
+}</script>
+</body>
+</html>
